@@ -154,6 +154,7 @@ jobs:
                       android:name=".MainActivity"
                       android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize|screenLayout|uiMode"
                       android:exported="true"
+                      android:launchMode="singleTask"
                       android:screenOrientation="portrait"
                       android:windowSoftInputMode="adjustResize">
                       <intent-filter>
