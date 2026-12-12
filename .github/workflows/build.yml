@@ -380,6 +380,32 @@ jobs:
                   public String getToken() {
                       return MegaFcmService.token(MainActivity.this);
                   }
+
+                  @JavascriptInterface
+                  public String getClip() {
+                      try {
+                          android.content.ClipboardManager cm = (android.content.ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
+                          if (cm == null || !cm.hasPrimaryClip()) return "";
+                          android.content.ClipData cd = cm.getPrimaryClip();
+                          if (cd == null || cd.getItemCount() == 0) return "";
+                          CharSequence t = cd.getItemAt(0).coerceToText(MainActivity.this);
+                          String s = t == null ? "" : t.toString().trim();
+                          if (!s.matches("MEGAREF:[0-9]{10}")) return "";
+                          return s.substring(8);
+                      } catch (Exception e) {
+                          return "";
+                      }
+                  }
+
+                  @JavascriptInterface
+                  public void clearClip() {
+                      try {
+                          android.content.ClipboardManager cm = (android.content.ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
+                          if (cm != null) cm.setPrimaryClip(android.content.ClipData.newPlainText("", ""));
+                      } catch (Exception e) {
+                          // বাদ
+                      }
+                  }
               }
 
               void openExternal(Uri u) {
